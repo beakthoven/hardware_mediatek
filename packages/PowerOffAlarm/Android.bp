@@ -44,6 +44,9 @@ cc_library {
         "liblog",
     ],
     system_ext_specific: true,
+    // Only the app's ABI: the 32-bit variant would build against the 64-bit
+    // kernel UAPI headers of generated_kernel_headers.
+    compile_multilib: "first",
 }
 
 prebuilt_etc {
